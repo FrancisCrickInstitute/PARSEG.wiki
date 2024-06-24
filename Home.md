@@ -17,3 +17,9 @@ Download the code into a folder where you want to run it from. All python script
 ## Get Labels
 `napari-segmentation-overlap-filter` combines existing segmentation masks and is agnostic to how these segmentations are created as long as they are labelled images with background pixels assigned as `0`. For generating labels with FIJI's Trackmate-Cellpose and using `Trackmate_Cellpose_GUI.py` see [this page](https://github.com/FrancisCrickInstitute/PARSEG/wiki/Trackmate%E2%80%90Cellpose).
 
+## Combining Labels
+
+### Python API
+
+### Napari plugin
+
