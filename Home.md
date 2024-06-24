@@ -23,10 +23,10 @@ Download the code into a folder where you want to run it from. All python script
 This [example notebook](https://github.com/FrancisCrickInstitute/PARSEG/blob/main/Notebooks/Combine_Segmentations_And_Filter_Overlaps.ipynb) shows how you can use the Python API for your own custom workflows, it is based off of the output from `Trackmate_Cellpose_GUI.py` (see above). For a breakdown of how it works, see [this page](https://github.com/FrancisCrickInstitute/PARSEG/wiki/Combine_Segmentations_And_Filter_Overlaps.ipynb).
 
 ### Napari plugin
-2. Start napari and open two segmentation masks as separate layers
-3. Convert the layers from an `Image Layer` to a `Labels Layer` by right-clicking on the layer
-4. Open the plugin with `Plugins > Segmentation Overlap Filter (napari-segmentation-overlap-filter)` and the widget will appear on the right
-5. Select the two segmentation masks you'd like to combine using the drop down and menu
-6. Drag the slider to set percent overlap allowed
-7. Click `Run`
-8. Optionally, export the overlap dataframe as a csv file
+1. Start napari and open two segmentation masks as separate layers
+2. Convert the layers from an `Image Layer` to a `Labels Layer` by right-clicking on the layer
+3. Open the plugin with `Plugins > Segmentation Overlap Filter (napari-segmentation-overlap-filter)` and the widget will appear on the right
+4. Select the two segmentation masks you'd like to combine using the drop down and menu
+5. Drag the slider to set percent overlap allowed
+6. Click `Run`
+7. Optionally, export the overlap dataframe as a csv file
