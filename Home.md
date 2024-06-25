@@ -20,7 +20,7 @@ Download the code into a folder where you want to run it from. All python script
 ## Combining Labels
 
 ### Python API
-This [example notebook](https://github.com/FrancisCrickInstitute/PARSEG/blob/main/Notebooks/Combine_Segmentations_And_Filter_Overlaps.ipynb) shows how you can use the Python API for your own custom workflows, it is based off of the output from `Trackmate_Cellpose_GUI.py` (see above). For a breakdown of how it works, see [this page](https://github.com/FrancisCrickInstitute/PARSEG/wiki/Combine_Segmentations_And_Filter_Overlaps.ipynb).
+`Combine_Segmentations_And_Filter_Overlaps.ipynb` is an [example notebook](https://github.com/FrancisCrickInstitute/PARSEG/blob/main/Notebooks/Combine_Segmentations_And_Filter_Overlaps.ipynb) which shows how you can use the Python API for your own custom workflows, it is based off of the output from `Trackmate_Cellpose_GUI.py` (see above). For a breakdown of how it works, see [this page](https://github.com/FrancisCrickInstitute/PARSEG/wiki/Combine_Segmentations_And_Filter_Overlaps.ipynb).
 
 ### Napari plugin
 1. Start napari and open two segmentation masks as separate layers
