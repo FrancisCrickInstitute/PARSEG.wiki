@@ -37,33 +37,46 @@ In Line 63, the variable `PixelSizes` takes a list of **floats** - this should b
 #### 2. Paths to cellpose / python executable and models
 With your cellpose environment activated, find the cellpose executable by entering the following in the terminal:
 ```
-which python
+$ which python
 ```
 The terminal will print a path which you should use for the parameter `CELLPOSE_PYTHON_PATH` when configuring the cellpose detector settings.
 
 
 You will also need to find the path to `.cellpose/models` to use for the parameter `CELLPOSE_MODEL_FILEPATH`. For example:
 ```
-106   # Configure detector
-107   settings.detectorSettings = {
-108   	'TARGET_CHANNEL' : 0,
-109  	'OPTIONAL_CHANNEL_2' : 0,
-110	'CELLPOSE_PYTHON_FILEPATH' : '/nemo/stp/lm/working/daov/.conda/envs/cellpose_attempt/bin/python',
-111	'CELLPOSE_MODEL' : PretrainedModel.CYTO2,
-112	'CELLPOSE_MODEL_FILEPATH' : '/nemo/stp/lm/working/daov/.cellpose/models',
-113	'CELL_DIAMETER' : PixelSize,
-114	'USE_GPU' : True,
-115	'SIMPLIFY_CONTOURS' : True,
-116   }
+# Configure detector
+settings.detectorSettings = {
+   	'TARGET_CHANNEL' : 0,
+  	'OPTIONAL_CHANNEL_2' : 0,
+	'CELLPOSE_PYTHON_FILEPATH' : '/nemo/stp/lm/working/daov/.conda/envs/cellpose_attempt/bin/python',
+	'CELLPOSE_MODEL' : PretrainedModel.CYTO2,
+	'CELLPOSE_MODEL_FILEPATH' : '/nemo/stp/lm/working/daov/.cellpose/models',
+	'CELL_DIAMETER' : PixelSize,
+	'USE_GPU' : True,
+	'SIMPLIFY_CONTOURS' : True,
+}
 ```
 Save the script for reuse with your paths.
 
 ### Running the code
 With specified predicted object size for detection and required cellpose paths provided, the script is ready to be executed. Click `Run` from the script editor window. A GUI will appear, prompting the user to point to the directory containing all images to be processed. 
 
+Expected format of images is 2D+t or 3D (3D files will be converted and resaved automatically) TIFF files with channel to be detected in the first channel i.e channel 0.
+
+Images are processed one at a time at each predicted object size. When an image has finished detection and tracking, it will be moved to its respective sub-directory marking the completion of its processing. 
+
 ### Outputs
 
+
 ## Creating Labels
+From Trackmate XML files, you can get labels. First open FIJI and navigate to `Plugins > Tracking > Open trackmate xml...`. 
 
 ### Human refinement
+<img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/f616beab-35df-448a-8cf4-4f130e82cb49" width="200">
 
+## General Debugging
+**You run the script and get the cellpose module not detected error**
+>Your cellpose environment is not active. Close FIJI, activate the correct environment then open FIJI and try running the script again.
+
+**Feel free to add more common mistakes**
+>And its respective potential solution.
