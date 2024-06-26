@@ -77,7 +77,7 @@ From Trackmate XML files, you can get labels. First open FIJI and navigate to `P
 <img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/f616beab-35df-448a-8cf4-4f130e82cb49" width="200">
 
 ### Saving labels
-Using the *right arrow button* navigate to the end of the Trackmate window.
+Using the **right `Next`** navigate to the end of the Trackmate window.
 
 image here
 
