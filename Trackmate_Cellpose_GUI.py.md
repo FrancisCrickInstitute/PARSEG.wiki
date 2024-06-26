@@ -42,7 +42,7 @@ $ which python
 The terminal will print a path which you should use for the parameter `CELLPOSE_PYTHON_PATH` when configuring the cellpose detector settings.
 
 
-You will also need to find the path to `.cellpose/models` to use for the parameter `CELLPOSE_MODEL_FILEPATH`. For example:
+You will also need to find the path to `.cellpose/models` to use for the parameter `CELLPOSE_MODEL_FILEPATH` (it's most likely in your home directory). These parameters must be in a string and the paths must be accessible to you. For example:
 ```
 # Configure detector
 settings.detectorSettings = {
@@ -69,20 +69,34 @@ Images are processed one at a time at each predicted object size. When an image 
 Each detection and tracking at a predicted object size creates a single Trackmate XML file called `Image_Name_<pixelsize>_pixels.xml`. These files have all detected spots and their tracks through time (z-slice). You can filter these spots/tracks using FIJI's Trackmate-Cellpose plugin and these filters can be saved for reproducibility. Labels can then be made and saved from these files, as well as other quantifiable data for more information refer to [Trackmate documentation](https://imagej.net/plugins/trackmate/index#documentation-and-tutorials).
 
 ## Creating Labels
-From Trackmate XML files, you can get labels. First open FIJI and navigate to `Plugins > Tracking > Open trackmate xml...` and select the file you wish to extract labels from first. Two windows will appear:
-* The image itself with tracks and labels visible which will dynamically change with adjustable filters
+From Trackmate XML files, you can get labels. First open FIJI and navigate to `Plugins > Tracking > Load a TrackMate file` and select the file you wish to extract labels from first. Two windows will appear:
+* The raw image itself with tracks and labels visible which will dynamically change with adjustable filters
 * Trackmate window which controls the spots and tracks
 
 ### Human refinement
+The Trackmate window will open up on the `Display options` page where you can uncheck `Display tracks` so the image window only displays detected spots. 
+
+Using the **left green arrow**, navigate *backwards 4 pages*. This takes you to where you can add filters to your spots based on spot features such as `Circularity`, `Contrast in ch1`,  `Size`, and more to refine the segmentations. 
+
+To do this, click the **green plus button** in the bottom-left. A feature and histogram will appear in the panel, you can change the feature which the filter acts on with the dropdown menu and the threshold with the adjustable slider on the histogram.
+
 <img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/f616beab-35df-448a-8cf4-4f130e82cb49" width="200">
 
+>**Important!** You can save the final sets of filters and parameters by clicking the **Save** button on the bottom-left which will allow you to return to this Trackmate XML file with the same filters preloaded. Also useful for documentation of methods for reproducibility. 
+
 ### Saving labels
-Using the **right Next** button, navigate to the end of the Trackmate window.
+Using the **right Next** button, navigate to the end of the Trackmate window where you are prompted to `Select an **action**`. From the drop down menu, select `Export label image` and click **Execute** button in the bottom-right.
 
-image here
+<img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/da1e8035-8cb4-4e91-80b6-87aa27067035" width="200">
 
-From the drop down menu, select `Create overlay labels` and leave boxes unchecked. A new window will appear containing just the labels and you can save the labels, preferably within the same sub-directory containing the raw image. 
+You will be presented with checkboxes, leave this unchecked and ensure the `Label ID` is set to **Track ID**, this ensures that your spot labels are consistent through the z-slices which allows for 3D segmentation.
+
+<img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/b73fc5c6-79bb-4e45-a207-ed1c274214bf" width="200">
+
+A new FIJI window will appear containing just the labels and you can save the labels, preferably within the same sub-directory containing the raw image.
 >Suggested filename `LblImg_Image_Name_<pixelsize>_pixels.tif`
+
+This is suggested if you wish to use [this Jupyter notebook](https://github.com/FrancisCrickInstitute/PARSEG/blob/main/Notebooks/Combine_Segmentations_And_Filter_Overlaps.ipynb) to combine labels and filter overlapping objects for each image set which is detailed in [this page](https://github.com/FrancisCrickInstitute/PARSEG/wiki/Combine_Segmentations_And_Filter_Overlaps.ipynb).
 
 ## General Debugging
 **You run the script and get the cellpose module not detected error**
