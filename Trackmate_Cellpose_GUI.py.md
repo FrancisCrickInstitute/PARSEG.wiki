@@ -63,16 +63,25 @@ With specified predicted object size for detection and required cellpose paths p
 
 Expected format of images is 2D+t or 3D (3D files will be converted and resaved automatically) TIFF files with channel to be detected in the first channel i.e channel 0.
 
-Images are processed one at a time at each predicted object size. When an image has finished detection and tracking, it will be moved to its respective sub-directory marking the completion of its processing. 
+Images are processed one at a time at each predicted object size. When an image has finished detection and tracking at every size, it will be moved to its respective sub-directory marking the completion of its processing. 
 
 ### Outputs
-
+Each detection and tracking at a predicted object size creates a single Trackmate XML file called `Image_Name_<pixelsize>_pixels.xml`. These files have all detected spots and their tracks through time (z-slice). You can filter these spots/tracks using FIJI's Trackmate-Cellpose plugin and these filters can be saved for reproducibility. Labels can then be made and saved from these files, as well as other quantifiable data for more information refer to [Trackmate documentation](https://imagej.net/plugins/trackmate/index#documentation-and-tutorials).
 
 ## Creating Labels
-From Trackmate XML files, you can get labels. First open FIJI and navigate to `Plugins > Tracking > Open trackmate xml...`. 
+From Trackmate XML files, you can get labels. First open FIJI and navigate to `Plugins > Tracking > Open trackmate xml...` and select the file you wish to extract labels from first. Two windows will appear:
+* The image itself with tracks and labels visible which will dynamically change with adjustable filters
+* Trackmate window which controls the spots and tracks
 
 ### Human refinement
 <img src="https://github.com/FrancisCrickInstitute/PARSEG/assets/138872234/f616beab-35df-448a-8cf4-4f130e82cb49" width="200">
+
+### Saving labels
+Using the *right arrow button* navigate to the end of the Trackmate window.
+
+image here
+
+From the drop down menu, select `Create overlay labels` and leave boxes unchecked. A new window will appear containing just the labels and yu can save the labels, preferably within the same sub-directory containing the raw image. Suggested filename `LblImg_Image_Name_<pixelsize>_pixels.tif`
 
 ## General Debugging
 **You run the script and get the cellpose module not detected error**
