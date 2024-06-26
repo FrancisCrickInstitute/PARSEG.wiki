@@ -81,7 +81,8 @@ Using the **right Next** button, navigate to the end of the Trackmate window.
 
 image here
 
-From the drop down menu, select `Create overlay labels` and leave boxes unchecked. A new window will appear containing just the labels and yu can save the labels, preferably within the same sub-directory containing the raw image. Suggested filename `LblImg_Image_Name_<pixelsize>_pixels.tif`
+From the drop down menu, select `Create overlay labels` and leave boxes unchecked. A new window will appear containing just the labels and you can save the labels, preferably within the same sub-directory containing the raw image. 
+>Suggested filename `LblImg_Image_Name_<pixelsize>_pixels.tif`
 
 ## General Debugging
 **You run the script and get the cellpose module not detected error**
