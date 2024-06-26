@@ -32,7 +32,7 @@ In Line 63, the variable `PixelSizes` takes a list of **floats** - this should b
 62   # List of sizes for cellpose detection
 63   PixelSizes = [15., 60., 75.]
 ```
-**This script will resave your image with pixel size expressed in pixels and not physical units.** If you wish to keep everything in physical units, including variable `PixelSizes` for detection, then remove/comment out `imp.removeScale()`.
+**This script will resave your image with pixel size expressed in pixels and not physical units.** If your images have pixels expressed in physical units and you wish to keep everything in physical units, including variable `PixelSizes` for detection, then remove/comment out `imp.removeScale()`.
 
 #### 2. Paths to cellpose / python executable and models
 With your cellpose environment activated, find the cellpose executable by entering the following in the terminal:
