@@ -30,6 +30,17 @@ To ensure that the notebook is able to find all your sub-directories containing 
 Once again, this notebook follows from `Trackmate_Cellpose_GUI.py` which creates sub-directories for each image and expects respective labels of different sizes in the same folder. `image_dirs` is a list of these sub-directories which match `image_dir_pattern` i.e. each image.
 
 #### Look at label images in first folder
-Within the first folder in `image_dirs` we have a look for files which match `label_img_pattern` to make sure it detects only label images you expect.
+`labels` is a list of all the labels in the first folder in `image_dirs` which match `label_img_pattern` to make sure it detects only label images you expect.
 
 ## List of pixel sizes to combine
+This should be changed and is a list of all the sizes of labels you wish to combine.  **For this to work, these numbers should be in the filename of your labels** e.g `LblImg_Image_Name_60_pixels.tif`. This is useful for when you want to do multiple combinations of labels per image.
+```python
+# Provide pixel sizes you want to combine, should be in filename of label images i.e. LblImg_metadata_15_pixels.tif
+all_pixel_sizes = [[15, 60],
+                   [15, 75],
+                   [60, 75],
+              ]
+```
+>It doesn't matter which order these numbers are in
+
+## Combining labels
