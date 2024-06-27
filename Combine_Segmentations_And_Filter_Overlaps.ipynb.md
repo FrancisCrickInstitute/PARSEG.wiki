@@ -41,6 +41,15 @@ all_pixel_sizes = [[15, 60],
                    [60, 75],
               ]
 ```
->It doesn't matter which order these numbers are in
+>It doesn't matter which order these numbers are in.
 
 ## Combining labels
+Within the list of labels, the code will look for those with the specified sizes in `all_pixel_sizes` in the filename. If the code cannot find label images of one or both sizes to be combined, it will move onto the next combination/sub-directory. 
+
+For this workflow, we want to get rid of small overlapping objects if they overlap with the larger object which is why we `sort` the pixel sizes every time. 
+
+`create_overlap_df` creates a dataframe of all overlapping objects as well as their ID (label) in each labelled image, size, and percent overlap. This dataframe can be printed. 
+
+`pct_overlap_filter`  will filter out overlapping objects based on a threshold for percent overlap. At `0`, any overlapping pixels count as overlapping and the small object is removed from the final image. At `1`, all overlapping objects are kept in the final label image.
+
+> You will probably get a warning that the saved combined labels are low contrast images, that's normal.
